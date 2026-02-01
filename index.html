@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة أنير</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #fff8f0; /* خلفية فاتحة مريحة للعين */
+    color: #5a3e36; /* لون نص بني فاتح */
+    padding: 20px;
+    line-height: 1.6;
+  }
+
+  /* التحذير */
+  #warning {
+    background: #fff0f0;
+    border: 1px solid #f4c2c2;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 18px;
+  }
+
+  #startBtn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #ffd1dc;
+    color: #5a3e36;
+  }
+
+  /* السؤال */
+  #questionSection {
+    display: none;
+    margin-bottom: 30px;
+  }
+
+  #question {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+
+  .answerBtn {
+    display: block;
+    background: #f0e6df; /* لون محايد أولًا */
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 18px;
+    transition: 0.3s;
+  }
+
+  .answerBtn.correct {
+    background: #b6e1a1; /* أخضر للإجابة الصحيحة */
+  }
+
+  .answerBtn.wrong {
+    background: #f4a1a1; /* أحمر للإجابة الخاطئة */
+  }
+
+  #comment {
+    margin-top: 15px;
+    font-size: 18px;
+  }
+
+  /* الرسالة */
+  #message {
+    display: none;
+    margin-top: 20px;
+    font-size: 18px;
+  }
+
+  #message .subtitle {
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 15px;
+    display: block;
+  }
+
+  #message ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+  }
+
+  #musicBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ffd1dc;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 24px;
+  }
+</style>
+</head>
+<body>
+
+<!-- زر الموسيقى -->
+<button id="musicBtn">🎵</button>
+<audio id="backgroundMusic" loop>
+  <source src="kill.mp3" type="audio/mpeg">
+</audio>
+
+<!-- التحذير -->
+<div id="warning">
+  السقوط سنة وحدة ماكايعنيش الفشل
+  <br>
+  <button id="startBtn">متابعة</button>
+</div>
+
+<!-- السؤال -->
+<div id="questionSection">
+  <div id="question">الى كان أنير عزيز عليك، واش غادي تتفهم وجهة النظر ديالو؟</div>
+  <button class="answerBtn" data-correct="true" data-comment="هادشي علاش عزيز عليا ❤️">بطبيعة الحال</button>
+  <button class="answerBtn" data-correct="false" data-comment="غير حاول عافاك ❤️">على حسب</button>
+  <button class="answerBtn" data-correct="false" data-comment="حشومة عليك انا ولدك ❤️">لا</button>
+  
+  <div id="comment"></div>
+</div>
+
+<!-- الرسالة -->
+<div id="message">
+  <span class="subtitle">الواليد، الوالدة:</span>
+  نتوما اعز الناس فحياتي داكشي علاش بغيت نقوليكم كولشي اللي عندي فعقلي اللي متعلق بالقراية.
+  <br><br>
+  النتيجة ما جبت فيها والو، ولكن اللي بغيتكوم تعرفو هو انه السبب ماشي انني مكلخ اولا كسول، بطبيعة الحال ديما عندكوم الحق فاش كاتقولو ليا انا ماشي علمي، فاللخر دالعام الفايت غير حيت فهمت الدروس العلمية صحابني واش صافي داكشي غايبقا مفهوم، ولكن غير دخلت للسيزيام اكتاشفت بلي داكشي اللي قريت العام الفايت هو الحد ديالي تماما فانني نفهم الفيزيك، و خصووصا الماط، العلوم شوية شوية، و الى مافراسكومش المعامل ديال هاد المواد 7 لكل مادة و كل المواد الباقية المعامل ديالهم 4 فما تحت، بمعنى تلاحيت بحال الحمار لشي حاجة ماشي ديالي كيما قلتو ليا قبل، الماط صافي مابقيتش قادر ندير فيه حتى حاجة لا هو لا الفيزيك، ماشي تكاسلا راه حاولت نفهم راه صحابي عماد و ايوب كايعياو يحاولو انهم يفموني، و الماط اصلا الى فهمتي القاعدة كايكون فيها غير نقاط بسيطة، و الباقي كايكون اجتهاد من عندك فدوك القواعد و داك المنطق باش كايخدم داكشي عقلي ماكايفهموش، ماشي حيت انا مكلخ، و ماشي بسباب التيليفون، سالينا من هاد النقطة.
+  <br><br>
+
+  <span class="subtitle">علاش مانحاولش ننجح غير بالمواد الاخرى؟</span>
+  كيما قلت المعامل ديال هاد المواد العلمية 7 لكل مادة، بهاد المعامل راه خاصك تجيب 20 ف جميع المواد لاخرا باش يلاه تجيب 10 فكولشي، و مستحيل بطبيعة الحال.
+  <br><br>
+
+  <span class="subtitle">المواد اللي كايقراو:</span>
+  <ul>
+    <li>الفرنسية</li>
+    <li>الإنجليزية</li>
+    <li>الرياضيات</li>
+    <li>التاريخ والجغرافيا</li>
+    <li>التربية الإسلامية</li>
+    <li>التربية البدنية والفنية</li>
+    <li>الاقتصاد</li>
+    <li>التسيير (علوم التسيير)</li>
+  </ul>
+
+  <span class="subtitle">أمثلة على الرياضيات أولى باك اقتصاد:</span>
+  <ul>
+    <li>الجبر: المعادلات البسيطة والخطية، المتباينات البسيطة.</li>
+    <li>الدوال: دالة خطية، قراءة الرسوم البيانية.</li>
+    <li>الإحصاء البسيط: المتوسط، الوسيط، المنوال.</li>
+    <li>النسب المئوية والتغيرات.</li>
+    <li>تمثيل البيانات: جداول، مخططات.</li>
+    <li>المتتاليات: الحسابية البسيطة.</li>
+    <li>التطبيقات الاقتصادية: حساب أسعار، أرباح، خصومات، مؤشرات اقتصادية بسيطة.</li>
+  </ul>
+
+  <span class="subtitle">المعاملات ديال هاد الشعبة:</span>
+  <ul>
+    <li>العربية: 4</li>
+    <li>الفرنسية: 4</li>
+    <li>الإنجليزية: 2</li>
+    <li>الرياضيات: 4</li>
+    <li>التاريخ والجغرافيا: 2</li>
+    <li>التربية الإسلامية: 2</li>
+    <li>الاقتصاد: 4</li>
+    <li>التسيير (علوم التسيير): 4</li>
+  </ul>
+
+  العربية و الفرنسية و ماعنديش فيهوم مشكل، الفرنسية نقطة قوة كبيرة، الانجليزية معامل عادي ولكن نقطة قوة، الرياضيات غانجتاهد فيها ان شاء لله، التاريخ و الجغرافيا و التربية الإسلامية غير حفاضة مافيهومش مشكل، الاقتصاد و التسيير داخلين ضمن داكشي اللي عزيز عليا، و راه قلبت عليهوم بطبيعة الحال و عرفت اش كايقراو فيهوم و داكشي مزيان ماغايكون عندي فيه تا شي مشكل ان شاء الله.
+  <br><br>
+
+  باعتبار انني ماناجحش هاد العام، هادشي اللي خرجت بيه، قلت ليكوم بلي غانقوليكوم اي حاجة كاينة فعقلي، و هادشي ماشي غير شي تسرع ولا شي حاجة، هادشي كولو بناءا على التجربة ديالي فالاولى باك علوم تجريبية، و بناء على البحث ديالي فشعبة الاولى باك علوم اقتصادية.
+  <br><br>
+
+  ولكن كاين مشكل بطبيعة الحال هو انني واش غانتقبل فالايكونومي ف اعادة التوجيه، غادي نحاول نعاون بأنني نجيب احسن نقط فالفرنسية و العربية اللي هوما اكثر مواد كايتركز عليهوم فالنقاط فالايكونومي بلا الرياضيات، و المواد الثانوية هوما الانجليزية و الاجتماعيات تا هوما بطبيعة الحال غانجيب فيهوم مزيان ان شاء الله، و كانضن انه صعيب اصلا يقبلو الطلب ديال اعادة التوجيه، حيت هو حق كثر من انه طلب، و باقي كاين واحد الحل تا نناقشوه من بعد.
+  <br><br>
+
+  في حالة ما ماقبلونيش ف اسوء الاحوال، كايبقا الاداب احسن و صافي و قادر نجيب فيه نقطة مزيانة.
+  <br><br>
+
+  وهادشي كولو بداعي انني نجيب احسن نقطة فالباك، ماشي غير بسبابكوم، حتى انا بيني و بين راسي بغيت نجيب احسن نقطة نقدر عليها ان شاء الله، باش مانبقاش تا انا مكسل ليكوم فالدار (بحال شي بعضين).
+  <br><br>
+
+  <span class="subtitle">الخاتمة:</span>
+  هادي هي الرسالة ديالي ليكوم، كانتمنى تتفهمو و تقدرو الجهد اللي درت فهاد العرض، مع كامل الحب ❤️.
+</div>
+
+<script>
+  const startBtn = document.getElementById('startBtn');
+  const warning = document.getElementById('warning');
+  const questionSection = document.getElementById('questionSection');
+  const answerBtns = document.querySelectorAll('.answerBtn');
+  const comment = document.getElementById('comment');
+  const message = document.getElementById('message');
+  const musicBtn = document.getElementById('musicBtn');
+  const backgroundMusic = document.getElementById('backgroundMusic');
+
+  // تشغيل/إيقاف الموسيقى
+  musicBtn.addEventListener('click', () => {
+    if (backgroundMusic.paused) {
+      backgroundMusic.play();
+    } else {
+      backgroundMusic.pause();
+    }
+  });
+
+  // إخفاء التحذير وبدء السؤال
+  startBtn.addEventListener('click', () => {
+    warning.style.display = 'none';
+    questionSection.style.display = 'block';
+    backgroundMusic.play();
+  });
+
+  // التعامل مع الإجابات
+  answerBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // إعادة تعيين كل الأزرار
+      answerBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+      
+      const isCorrect = btn.dataset.correct === "true";
+      if (isCorrect) {
+        btn.classList.add('correct');
+        // إذا صح، نظهر الرسالة
+        message.style.display = 'block';
+      } else {
+        btn.classList.add('wrong');
+      }
+
+      // إظهار التعليق
+      comment.textContent = btn.dataset.comment;
+    });
+  });
+</script>
+
+</body>
+</html>
